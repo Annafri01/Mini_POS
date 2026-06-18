@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ClientData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -62,6 +63,9 @@ class CustomerController extends Controller
 
     public function update(Request $request, ClientData $customer): RedirectResponse
     {
+        if (Auth::user()->role != 'admin'){
+            return back()->with('accessDenied','Kamu tidak punya hak akses untuk melakukan perubahan data member');
+        }
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50', Rule::unique('client_datas', 'phone')->ignore($customer)],
@@ -81,6 +85,9 @@ class CustomerController extends Controller
 
     public function destroy(ClientData $customer): RedirectResponse
     {
+        if (Auth::user()->role != 'admin'){
+            return back()->with('accessDenied','Kamu tidak punya hak akses untuk melakukan perubahan data member');
+        }
         if ($customer->invoices()->exists()) {
             $customer->update(['is_active' => false]);
 

@@ -54,17 +54,6 @@
                 </div>
             </a>
 
-            <a href="{{ route('member.index') }}" class="setting-item group">
-                <div class="flex items-center gap-4 p-6">
-                    <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl">👥</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-lg text-gray-800">Data Pelanggan</h3>
-                        <p class="text-gray-500 text-sm">Kelola data member dan poin reward</p>
-                    </div>
-                    <span class="text-gray-400 group-hover:text-orange-500 transition">→</span>
-                </div>
-            </a>
-
             <a href="{{ route('pengguna.index') }}" class="setting-item group">
                 <div class="flex items-center gap-4 p-6">
                     <div class="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-3xl">👤</div>
@@ -77,6 +66,17 @@
             </a>
             @endif
 
+            <a href="{{ route('member.index') }}" class="setting-item group">
+                <div class="flex items-center gap-4 p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl">👥</div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-lg text-gray-800">Data Pelanggan</h3>
+                        <p class="text-gray-500 text-sm">Kelola data member dan poin reward</p>
+                    </div>
+                    <span class="text-gray-400 group-hover:text-orange-500 transition">→</span>
+                </div>
+            </a>
+            
             {{-- Kas Masuk / Keluar --}}
             <a href="{{ route('kasir.cash-movement.index') }}" class="setting-item group">
                 <div class="flex items-center gap-4 p-6">

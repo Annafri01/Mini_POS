@@ -56,7 +56,7 @@
                     <div class="text-right block">
                         <p class="font-semibold text-gray-800">{{ auth()->user()->name }}</p>
                         <p class="text-xs text-orange-600 capitalize">
-                            {{ auth()->user()->role }}
+                            {{ auth()->user()->role == 'admin' ? 'admin' : 'staff' }}
                         </p>
                     </div>
                     <div class="w-10 h-10 bg-orange-600 text-white rounded-md flex items-center justify-center font-bold text-xl shadow">
