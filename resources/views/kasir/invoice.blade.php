@@ -129,7 +129,11 @@
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-500">Poin Didapat</span>
-                    <span class="font-semibold text-green-600">{{ $invoice->point_earned }} poin</span>
+                    <span class="font-semibold text-green-600">+{{ $invoice->point_earned }} poin</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Total Poin</span>
+                    <span class="font-semibold text-green-600">{{ $invoice->clientData?->point + $invoice->point_earned }} poin</span>
                 </div>
             </div>
         </div>

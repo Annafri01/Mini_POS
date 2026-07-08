@@ -311,6 +311,11 @@ document.addEventListener('alpine:init', () => {
         },
 
         renderGridProduct(product) {
+            if (product.description != null) {
+                if (product.description.length > 90) {
+                    product.description = product.description.substring(0, 90) + '...';
+                }
+            }
             return `
                 <div onclick="addToCart(${product.id})"
                      class="product-card bg-white rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer active:scale-95">
@@ -322,7 +327,8 @@ document.addEventListener('alpine:init', () => {
                             `<div class="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-1 rounded-md font-medium">Stok Tipis</div>` : ''}
                     </div>
                     <div class="p-3">
-                        <h3 class="font-semibold text-gray-800 line-clamp-2 text-sm leading-tight h-10">${product.name}</h3>
+                        <h3 class="font-semibold text-gray-800 line-clamp-2 text-sm leading-tight ht-10 hb-5">${product.name}</h3>
+                        <p class="text-gray-600 text-xs text-justify">${product.description ? product.description : ''}</p>
                         <p class="text-orange-600 font-bold mt-2 text-base">Rp ${Number(product.sell_price).toLocaleString('id-ID')}</p>
                         <p class="text-xs text-gray-500 mt-1">Stok: ${product.stock} ${product.unit}</p>
                     </div>
